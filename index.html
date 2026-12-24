@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha384-py0wYNvzIILtQKXZ+Obb1DxhPcJZuQEYg0c68t8BcTDwXifQ8yYPAeGo1Qzha/f2'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:">
+<meta name="referrer" content="no-referrer">
 <title>Road to 270</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#142648">
@@ -40,7 +42,7 @@ progress{width:70%;accent-color:#ffcd42}
 <div id="status" role="status">20 turns &nbsp; · &nbsp; 538 electoral votes</div>
 </section>
 </div></main>
-<script src="Build/Site.loader.js"></script>
+<script src="Build/Site.loader.js" integrity="sha384-8r1qBKgekuiXqddvb4nO29hHemb9InSodw8zyOYMsBb7d0FOtRmOAVDBBVDqEbJU"></script>
 <script>
 const canvas=document.querySelector('canvas'), cover=document.querySelector('section'),
       start=document.querySelector('button'), bar=document.querySelector('progress'), message=document.querySelector('#status');
