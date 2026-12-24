@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Road to 270</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#142648">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Road to 270">
+<link rel="manifest" href="game.webmanifest">
+<link rel="icon" href="icon192.png">
+<link rel="apple-touch-icon" href="icon180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#142648;overflow:hidden;font:600 16px system-ui,sans-serif;color:white}
+main{position:fixed;inset:0;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:repeating-linear-gradient(125deg,#ffffff04 0 30px,transparent 30px 62px),radial-gradient(ellipse at top,#275894,#101e3a)}
+#stage{height:100%;width:100%;max-width:61vh;max-width:61dvh;position:relative;box-shadow:0 0 75px #09132c88}
+canvas,section{width:100%;height:100%;position:absolute;inset:0}
+canvas{outline:none;touch-action:none;display:block;background:#142648}
+section{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:min(3vh,24px);background:linear-gradient(155deg,#2459ad 0 40%,#142648 40.1% 78%,#ad293d 78.1%);text-align:center;padding:5%;overflow:auto}
+img{width:min(43%,26vh);border-radius:23%;box-shadow:0 8px 0 #081a3e55}
+h1{font-size:clamp(26px,5.3vh,50px);letter-spacing:-.04em;margin:0;font-weight:1000;line-height:1.04;text-shadow:0 4px #0c1730}
+small{color:#ffdc75;letter-spacing:.18em;text-transform:uppercase;font-size:min(3vw,1.7vh)}
+button{background:#ffcd42;color:#142648;border:3px solid #101f3c;box-shadow:0 5px #0a1832;border-radius:18px;font:900 min(5vw,3vh) system-ui;padding:14px 32px;cursor:pointer}
+button:active{transform:translateY(3px)}
+progress{width:70%;accent-color:#ffcd42}
+#status{font-size:14px;max-width:32ch}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main><div id="stage">
+<canvas id="game" tabindex="0" aria-label="Road to 270 election game"></canvas>
+<section id="cover">
+<small>★ &nbsp; Presidential campaign &nbsp; ★</small>
+<img src="icon512.png" alt="">
+<h1>Road to 270</h1>
+<button id="start">Play campaign</button>
+<progress max="1" value="0" hidden></progress>
+<div id="status" role="status">20 turns &nbsp; · &nbsp; 538 electoral votes</div>
+</section>
+</div></main>
+<script src="Build/Site.loader.js"></script>
+<script>
+const canvas=document.querySelector('canvas'), cover=document.querySelector('section'),
+      start=document.querySelector('button'), bar=document.querySelector('progress'), message=document.querySelector('#status');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(console.warn);
+start.onclick=async()=>{
+  start.hidden=true;
+  bar.hidden=false;
+  message.textContent='Opening campaign…';
+  try {
+    const player=await createUnityInstance(canvas,{
+      dataUrl:'Build/Site.data.unityweb',frameworkUrl:'Build/Site.framework.js.unityweb',
+      codeUrl:'Build/Site.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',
+      companyName:'Election Game',productName:'Road to 270',productVersion:'1.0',
+      devicePixelRatio:Math.min(2,window.devicePixelRatio||1),autoSyncPersistentDataPath:true
+    },p=>{bar.value=p;message.textContent='Loading campaign  '+Math.round(100*p)+'%'});
+    cover.hidden=true;
+    canvas.focus();
+  } catch(error){
+    console.error(error);
+    message.textContent='Could not load the game. Check your connection and try again in a recent browser.';
+    bar.hidden=true;
+    start.hidden=false;
+    start.textContent='Reload';
+    start.onclick=()=>location.reload();
+  }
+};
+</script>
+</body>
+</html>
